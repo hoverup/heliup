@@ -14,6 +14,11 @@ describe('vendoredArtifactPath', () => {
     ).toBe(`artifacts/${'ab'.repeat(32)}.hex`);
   });
 
+  it('fetches a board configuration from its publisher', () => {
+    const url = 'https://raw.githubusercontent.com/rotorflight/rotorflight-targets/abc/configs/X.config';
+    expect(vendoredArtifactPath({ sha256: 'a'.repeat(64), redistributable: true, url })).toBe(url);
+  });
+
   it('has no path for something that is not redistributable', () => {
     expect(
       vendoredArtifactPath({ sha256: 'ab'.repeat(32), redistributable: false }),

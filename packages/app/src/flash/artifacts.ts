@@ -12,13 +12,17 @@
  * once for every host.
  */
 
-import type { ArtifactRef } from '@heliup/core';
+import { isBrowserFetchable, type ArtifactRef } from '@heliup/core';
 import type { ArtifactLocator } from '@heliup/flows';
 
-/** App-relative path a redistributable artifact is vendored at. */
+/**
+ * Where to fetch an artifact: its publisher when a browser may read it there,
+ * otherwise the app-relative path it is vendored at.
+ */
 export const vendoredArtifactPath: ArtifactLocator = Object.assign(
   (ref: ArtifactRef): string | undefined => {
     if (ref.url === undefined) return undefined;
+    if (isBrowserFetchable(ref.url)) return ref.url;
     const pathname = new URL(ref.url).pathname;
     const dot = pathname.lastIndexOf('.');
     const ext = dot === -1 ? '' : pathname.slice(dot);
