@@ -1,0 +1,25 @@
+diff --git a/src/main/io/serial_4way.c b/src/main/io/serial_4way.c
+index 853dca2..2a422f2 100644
+--- a/src/main/io/serial_4way.c
++++ b/src/main/io/serial_4way.c
+@@ -632,6 +632,20 @@ bool fwif_receiveMessage(uint8_t *dataBuffer, uint8_t *CMD)
+ 
+ void esc4wayProcess(serialPort_t *mspPort)
+ {
++    // Over TELEMETRY there is no port. msp_shared.c invokes the post-process
++    // function as mspPostProcessFn(NULL), and everything below reads from
++    // `port` without checking -- ReadByte() spins on serialRxBytesWaiting(port),
++    // which dereferences it. That is an undefined indirect call on an aircraft.
++    //
++    // Releasing rather than simply returning is the point: MSP_PASSTHROUGH_ESC_4WAY
++    // has already called esc4wayInit(), which ends in motorDisable(). Bailing
++    // out without esc4wayRelease() would leave the motors disabled with nothing
++    // left to re-enable them.
++    if (mspPort == NULL) {
++        esc4wayRelease();
++        return;
++    }
++
+ 
+     uint8_t ParamBuf[256];
+     uint8_t ESC;

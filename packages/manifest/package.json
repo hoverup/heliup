@@ -1,0 +1,34 @@
+{
+  "name": "@heliup/manifest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "heliup compatibility manifest: known-good firmware version sets for Rotorflight helicopters, with JSON Schema validation.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./data/*": "./data/*",
+    "./schema/*": "./schema/*"
+  },
+  "files": [
+    "dist",
+    "src",
+    "schema",
+    "data"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@heliup/core": "workspace:*",
+    "@heliup/upstream": "workspace:*",
+    "ajv": "^8.20.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

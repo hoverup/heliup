@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://heliup.dev/schema/am32-eeprom.schema.json",
+  "title": "heliup AM32 EEPROM field layout and formatting schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "fields"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "updatedAt": { "type": "string" },
+    "notes": { "type": "string" },
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/field" }
+    }
+  },
+  "definitions": {
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "offset", "size"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+        "offset": { "type": "integer", "minimum": 0, "maximum": 191 },
+        "size": { "type": "integer", "minimum": 1 },
+        "minLayoutRevision": { "type": "integer", "minimum": 0 },
+        "minFirmware": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "label": { "type": "string", "minLength": 1 },
+        "highlightOrder": { "type": "integer", "minimum": 1 },
+        "format": { "$ref": "#/definitions/format" }
+      }
+    },
+    "format": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": { "const": "bool" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "values"],
+          "properties": {
+            "kind": { "const": "enum" },
+            "values": {
+              "type": "object",
+              "additionalProperties": { "type": "string" }
+            },
+            "fallback": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "scale", "offset", "unit"],
+          "properties": {
+            "kind": { "const": "linear" },
+            "scale": { "type": "number" },
+            "offset": { "type": "number" },
+            "unit": { "type": "string" },
+            "decimals": { "type": "integer", "minimum": 0 },
+            "space": { "type": "boolean" },
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "outOfRange": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "unit"],
+          "properties": {
+            "kind": { "const": "unit" },
+            "unit": { "type": "string" },
+            "space": { "type": "boolean" },
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "outOfRange": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": { "const": "am32-timing-advance" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": { "const": "am32-brake-on-zero" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": { "const": "am32-demag-comp" }
+          }
+        }
+      ]
+    }
+  }
+}

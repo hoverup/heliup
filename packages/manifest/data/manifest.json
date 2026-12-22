@@ -1,0 +1,661 @@
+{
+  "$schema": "../schema/manifest.schema.json",
+  "schemaVersion": 1,
+  "sequence": 1,
+  "updatedAt": "2026-12-20",
+  "baselines": [
+    {
+      "id": "rf-2.2-stable",
+      "channel": "stable",
+      "notes": "Current channel (Rotorflight 4.6.0, AM32 2.20, ExpressLRS 4.1.0, Rotorflight Lua 2.3.0, EdgeTX >=2.10). Every artifact hash below was computed from the release asset actually downloaded; edgetx pins an open compatibility range and has no install target, and elrs pins ExpressLRS's whole-fleet release bundle for tag 4.1.0 (commit a9d4a9cb), downloaded and hashed 2026-12-19 — heliup takes the receiver's own build, layout and target entry out of it; see docs/firmware-acquisition.md §3a.",
+      "components": {
+        "rotorflight": {
+          "compatible": "4.6.x",
+          "recommended": "4.6.0"
+        },
+        "lua-suite": {
+          "compatible": "2.3.x",
+          "recommended": "2.3.0"
+        },
+        "edgetx": ">=2.10",
+        "elrs": {
+          "compatible": "4.x",
+          "recommended": "4.1.0"
+        },
+        "am32": {
+          "compatible": "2.x",
+          "recommended": "2.20"
+        }
+      },
+      "artifacts": {
+        "rotorflight": {
+          "targets": {
+            "STM32F405": {
+              "url": "https://github.com/rotorflight/rotorflight-firmware/releases/download/release%2F4.6.0/rotorflight_4.6.0_STM32F405.hex",
+              "sha256": "6418209baf1b67f60233024e492a423ec9abe9124f0509ea2a44bd86bf010142",
+              "redistributable": true,
+              "sizeBytes": 1459630
+            },
+            "STM32F7X2": {
+              "url": "https://github.com/rotorflight/rotorflight-firmware/releases/download/release%2F4.6.0/rotorflight_4.6.0_STM32F7X2.hex",
+              "sha256": "2382bb94acc7dc2ce1e22f6b08a2a773e3cc3f30172201ddafcd7256d04c8e65",
+              "redistributable": true,
+              "sizeBytes": 1282972
+            },
+            "STM32G47X": {
+              "url": "https://github.com/rotorflight/rotorflight-firmware/releases/download/release%2F4.6.0/rotorflight_4.6.0_STM32G47X.hex",
+              "sha256": "10eaa5837b9d18b8d0fe00bba0777c3621f4e37d5ff7eb7546389630d7ed1f06",
+              "redistributable": true,
+              "sizeBytes": 1245843
+            }
+          },
+          "boardConfigs": {
+            "FDRC-FLYDRAGON_PRO42688": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FDRC-FLYDRAGON_PRO42688.config",
+              "sha256": "1ae25e7a29013a4399ab045e7ba0254b7ac7963f72e5f7d034ca4e43f8645909",
+              "redistributable": true,
+              "sizeBytes": 2887
+            },
+            "FDRC-FLYDRAGON_PRO6000": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FDRC-FLYDRAGON_PRO6000.config",
+              "sha256": "7436ad7750b5b8124d7d18904083ee05e0ffeedbc5d4823bc48653d11ece5448",
+              "redistributable": true,
+              "sizeBytes": 2889
+            },
+            "FDRC-FLYDRAGON_V1": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FDRC-FLYDRAGON_V1.config",
+              "sha256": "82f06d49bc3cbb3dc8e72c7e676e4fa487214096443af6d56e7c77ba495be265",
+              "redistributable": true,
+              "sizeBytes": 2643
+            },
+            "FDRC-FLYDRAGON_V2": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FDRC-FLYDRAGON_V2.config",
+              "sha256": "29e7db7133f030ae39bc89ce1736fd32bb302d72eeb599d236abd355402fdd01",
+              "redistributable": true,
+              "sizeBytes": 2799
+            },
+            "FDRC-FLYDRAGON_V2_2": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FDRC-FLYDRAGON_V2_2.config",
+              "sha256": "07d74b09bcf894451f46a5f8b2160288b6a04ffef16e055dc0c673ed3ee5f44d",
+              "redistributable": true,
+              "sizeBytes": 2935
+            },
+            "FRSK-VANTAC_RF007": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FRSK-VANTAC_RF007.config",
+              "sha256": "04edbfc0c9e6056f2d1652231e2504df61de7204068f69acb054d38cf00f0c9e",
+              "redistributable": true,
+              "sizeBytes": 3004
+            },
+            "FWRF-FLYWING_HELI405": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FWRF-FLYWING_HELI405.config",
+              "sha256": "a544585cd19fda2e9d813777b650142535b9bec43955d3ed99ea4b793760bb60",
+              "redistributable": true,
+              "sizeBytes": 1916
+            },
+            "FWRF-FLYWING_HELI405M": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FWRF-FLYWING_HELI405M.config",
+              "sha256": "f057e616195d8ae3dd7285c9c05f4148b7ab5667d419daab495bb11c816c64a7",
+              "redistributable": true,
+              "sizeBytes": 1918
+            },
+            "GSKY-GOOSKY_F4MINI": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/GSKY-GOOSKY_F4MINI.config",
+              "sha256": "c84e73c555b2d9def9d6aa6655fb559d20d406c1609410c6951ccb950bf6bd99",
+              "redistributable": true,
+              "sizeBytes": 1765
+            },
+            "GSKY-GOOSKY_F701": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/GSKY-GOOSKY_F701.config",
+              "sha256": "b2d8dd37ae835c2cbfc2815f3bf8575cbdf096dd8e77cd8685da5d644c6b988c",
+              "redistributable": true,
+              "sizeBytes": 2633
+            },
+            "MTKS-MATEKG474HELI": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/MTKS-MATEKG474HELI.config",
+              "sha256": "895b763334969c1f71c7132f70c936da61ae8c2b4b1290fa2647487fb073ba38",
+              "redistributable": true,
+              "sizeBytes": 2625
+            },
+            "RDMS-NEXUS_F7": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/RDMS-NEXUS_F7.config",
+              "sha256": "063c35dc0ff54802eab4a18b6a202c45a773cd0d233fb8d90fa8e79ce1efca97",
+              "redistributable": true,
+              "sizeBytes": 3055
+            },
+            "RDMS-NEXUS_X": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/RDMS-NEXUS_X.config",
+              "sha256": "5cc82936e6f18da071057d3c3961123a291bef2fef107b63a230738992e28aca",
+              "redistributable": true,
+              "sizeBytes": 3379
+            },
+            "RDMS-NEXUS_XR": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/RDMS-NEXUS_XR.config",
+              "sha256": "b7b9fe8d3c3741f2086852422dbb92dd6f42157f7297080a304fbba2b302d50c",
+              "redistributable": true,
+              "sizeBytes": 3426
+            }
+          }
+        },
+        "lua-suite": {
+          "targets": {
+            "radio-sd": {
+              "url": "https://github.com/rotorflight/rotorflight-lua-scripts/releases/download/release%2F2.3.0/rotorflight-lua-scripts-2.3.0.zip",
+              "sha256": "55e108a18de75d6abf2d8c17c3701098376642906bdb59550ef91a1aa07a1802",
+              "sizeBytes": 1244308,
+              "redistributable": true
+            }
+          }
+        },
+        "am32": {
+          "targets": {
+            "GOOSKY_3S_F421": {
+              "url": "https://github.com/am32-firmware/AM32/releases/download/v2.20/AM32_GOOSKY_3S_F421_2.20.hex",
+              "sha256": "eef4f2f464eecc8981ee73ae02dbc068507ab66d4b36d67dbbc36744231da89a",
+              "sizeBytes": 62296,
+              "redistributable": true
+            }
+          }
+        },
+        "elrs": {
+          "targets": {
+            "elrs-rx": {
+              "url": "https://artifactory.expresslrs.org/ExpressLRS/a9d4a9cb5b5687c4c9d7e9e7fbdf44ad93651da6/firmware.zip",
+              "sha256": "bb6f55e86c9231aee70a740f1fc536445c6d5030641cad3f7db4f38326615663",
+              "sizeBytes": 29360844,
+              "redistributable": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rf-2.3",
+      "channel": "latest",
+      "notes": "Latest channel (Rotorflight 4.6.0, AM32 2.22, ExpressLRS 4.1.0, Rotorflight Lua 2.3.0.1, EdgeTX 2.12.6 with >=2.10 compatibility). EdgeTX pins the official v2.12.6 firmware release zip (radio-fw). AM32 2.22 includes escSettings to keep the main motor coasting at zero throttle (BRAKE_ON_ZERO_THROTTLE = 1 on ESC 0; see docs/am32-2.22-qualification.md).",
+      "components": {
+        "rotorflight": {
+          "compatible": "4.6.x",
+          "recommended": "4.6.0"
+        },
+        "lua-suite": {
+          "compatible": "2.3.x",
+          "recommended": "2.3.0.1"
+        },
+        "edgetx": {
+          "compatible": ">=2.10",
+          "recommended": "2.12.6"
+        },
+        "elrs": {
+          "compatible": "4.x",
+          "recommended": "4.1.0"
+        },
+        "am32": {
+          "compatible": "2.x",
+          "recommended": "2.22"
+        }
+      },
+      "artifacts": {
+        "rotorflight": {
+          "targets": {
+            "STM32F405": {
+              "url": "https://github.com/rotorflight/rotorflight-firmware/releases/download/release%2F4.6.0/rotorflight_4.6.0_STM32F405.hex",
+              "sha256": "6418209baf1b67f60233024e492a423ec9abe9124f0509ea2a44bd86bf010142",
+              "redistributable": true,
+              "sizeBytes": 1459630
+            },
+            "STM32F7X2": {
+              "url": "https://github.com/rotorflight/rotorflight-firmware/releases/download/release%2F4.6.0/rotorflight_4.6.0_STM32F7X2.hex",
+              "sha256": "2382bb94acc7dc2ce1e22f6b08a2a773e3cc3f30172201ddafcd7256d04c8e65",
+              "redistributable": true,
+              "sizeBytes": 1282972
+            },
+            "STM32G47X": {
+              "url": "https://github.com/rotorflight/rotorflight-firmware/releases/download/release%2F4.6.0/rotorflight_4.6.0_STM32G47X.hex",
+              "sha256": "10eaa5837b9d18b8d0fe00bba0777c3621f4e37d5ff7eb7546389630d7ed1f06",
+              "redistributable": true,
+              "sizeBytes": 1245843
+            }
+          },
+          "boardConfigs": {
+            "FDRC-FLYDRAGON_PRO42688": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FDRC-FLYDRAGON_PRO42688.config",
+              "sha256": "1ae25e7a29013a4399ab045e7ba0254b7ac7963f72e5f7d034ca4e43f8645909",
+              "redistributable": true,
+              "sizeBytes": 2887
+            },
+            "FDRC-FLYDRAGON_PRO6000": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FDRC-FLYDRAGON_PRO6000.config",
+              "sha256": "7436ad7750b5b8124d7d18904083ee05e0ffeedbc5d4823bc48653d11ece5448",
+              "redistributable": true,
+              "sizeBytes": 2889
+            },
+            "FDRC-FLYDRAGON_V1": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FDRC-FLYDRAGON_V1.config",
+              "sha256": "82f06d49bc3cbb3dc8e72c7e676e4fa487214096443af6d56e7c77ba495be265",
+              "redistributable": true,
+              "sizeBytes": 2643
+            },
+            "FDRC-FLYDRAGON_V2": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FDRC-FLYDRAGON_V2.config",
+              "sha256": "29e7db7133f030ae39bc89ce1736fd32bb302d72eeb599d236abd355402fdd01",
+              "redistributable": true,
+              "sizeBytes": 2799
+            },
+            "FDRC-FLYDRAGON_V2_2": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FDRC-FLYDRAGON_V2_2.config",
+              "sha256": "07d74b09bcf894451f46a5f8b2160288b6a04ffef16e055dc0c673ed3ee5f44d",
+              "redistributable": true,
+              "sizeBytes": 2935
+            },
+            "FRSK-VANTAC_RF007": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FRSK-VANTAC_RF007.config",
+              "sha256": "04edbfc0c9e6056f2d1652231e2504df61de7204068f69acb054d38cf00f0c9e",
+              "redistributable": true,
+              "sizeBytes": 3004
+            },
+            "FWRF-FLYWING_HELI405": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FWRF-FLYWING_HELI405.config",
+              "sha256": "a544585cd19fda2e9d813777b650142535b9bec43955d3ed99ea4b793760bb60",
+              "redistributable": true,
+              "sizeBytes": 1916
+            },
+            "FWRF-FLYWING_HELI405M": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FWRF-FLYWING_HELI405M.config",
+              "sha256": "f057e616195d8ae3dd7285c9c05f4148b7ab5667d419daab495bb11c816c64a7",
+              "redistributable": true,
+              "sizeBytes": 1918
+            },
+            "GSKY-GOOSKY_F4MINI": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/GSKY-GOOSKY_F4MINI.config",
+              "sha256": "c84e73c555b2d9def9d6aa6655fb559d20d406c1609410c6951ccb950bf6bd99",
+              "redistributable": true,
+              "sizeBytes": 1765
+            },
+            "GSKY-GOOSKY_F701": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/GSKY-GOOSKY_F701.config",
+              "sha256": "b2d8dd37ae835c2cbfc2815f3bf8575cbdf096dd8e77cd8685da5d644c6b988c",
+              "redistributable": true,
+              "sizeBytes": 2633
+            },
+            "MTKS-MATEKG474HELI": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/MTKS-MATEKG474HELI.config",
+              "sha256": "895b763334969c1f71c7132f70c936da61ae8c2b4b1290fa2647487fb073ba38",
+              "redistributable": true,
+              "sizeBytes": 2625
+            },
+            "RDMS-NEXUS_F7": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/RDMS-NEXUS_F7.config",
+              "sha256": "063c35dc0ff54802eab4a18b6a202c45a773cd0d233fb8d90fa8e79ce1efca97",
+              "redistributable": true,
+              "sizeBytes": 3055
+            },
+            "RDMS-NEXUS_X": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/RDMS-NEXUS_X.config",
+              "sha256": "5cc82936e6f18da071057d3c3961123a291bef2fef107b63a230738992e28aca",
+              "redistributable": true,
+              "sizeBytes": 3379
+            },
+            "RDMS-NEXUS_XR": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/RDMS-NEXUS_XR.config",
+              "sha256": "b7b9fe8d3c3741f2086852422dbb92dd6f42157f7297080a304fbba2b302d50c",
+              "redistributable": true,
+              "sizeBytes": 3426
+            }
+          }
+        },
+        "lua-suite": {
+          "targets": {
+            "radio-sd": {
+              "url": "https://github.com/rotorflight/rotorflight-lua-scripts/releases/download/release%2F2.3.0.1/rotorflight-lua-scripts-2.3.0.1.zip",
+              "sha256": "7d681de14e423dfe052438b10a900f51820d89e8c6ed1af976fb5d89ed93c38c",
+              "sizeBytes": 1244328,
+              "redistributable": true
+            }
+          }
+        },
+        "am32": {
+          "targets": {
+            "GOOSKY_3S_F421": {
+              "url": "https://github.com/am32-firmware/AM32/releases/download/v2.22/AM32_GOOSKY_3S_F421_2.22.hex",
+              "sha256": "db6bfd1745e11bb811e3e50a531c7cfe1c3fe570790ac37a2e246104b3d0f474",
+              "sizeBytes": 66105,
+              "redistributable": true,
+              "escSettings": [
+                {
+                  "escIndex": 0,
+                  "fields": {
+                    "BRAKE_ON_ZERO_THROTTLE": 1
+                  },
+                  "reason": "main motor: coast at zero throttle. On AM32 2.22 with complementary PWM the main rotor otherwise BRAKES at motor-off and the airframe yaws (bench, aircraft-f6bca03e, 2026-12-20)."
+                }
+              ]
+            }
+          }
+        },
+        "elrs": {
+          "targets": {
+            "elrs-rx": {
+              "url": "https://artifactory.expresslrs.org/ExpressLRS/a9d4a9cb5b5687c4c9d7e9e7fbdf44ad93651da6/firmware.zip",
+              "sha256": "bb6f55e86c9231aee70a740f1fc536445c6d5030641cad3f7db4f38326615663",
+              "sizeBytes": 29360844,
+              "redistributable": true
+            }
+          }
+        },
+        "edgetx": {
+          "targets": {
+            "radio-fw": {
+              "url": "https://github.com/EdgeTX/edgetx/releases/download/v2.12.6/edgetx-firmware-v2.12.6.zip",
+              "sha256": "cd53d4c03c2bc97dc9cf3007b7148a0462193151e333b05045ecc26fe694eb40",
+              "sizeBytes": 36729026,
+              "redistributable": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rf-2.3.1",
+      "channel": "candidate",
+      "notes": "RC channel (Rotorflight 4.6.0, AM32 2.22, ExpressLRS 4.2.0-RC1 at commit 593b24aa, Rotorflight Lua 2.3.0.1, EdgeTX 3.0.0-rc1 recommended with >=2.10 compatible; EdgeTX pins the official v3.0.0-rc1 firmware release zip). AM32 2.22 qualification record follows. CANDIDATE, being qualified: rf-2.3 with two components moved and everything else identical (Rotorflight 4.6.0, its board configs and image, ELRS 4.1.0, EdgeTX >=2.10). AM32 2.20 -> 2.22 for the S2 Ultra's GOOSKY_3S_F421 ESCs: desk-checked 2026-12-20 against AM32's own Inc/eeprom.h and Src/main.c at v2.20, v2.21 and v2.22 — every settings offset below 0x0d is unchanged; v2.21 adds brake_on_zero_throttle at 0x0d (EEPROM_VERSION 3 -> 4) and v2.22 adds demag_comp at 0x0e with no further bump; a v2.20 page holds 0 in both, which both firmwares read as off, and the first boot keeps the page and only restamps the version. The image has the same two-segment shape and 27-page footprint as 2.20 (last erase 0x7bff, settings page 0x7c00 untouched). Lua suite 2.3.0 -> 2.3.0.1 (maintenance: RF Tool model switching, AM32 30-degree timing, GPS course sensor renamed GCrs); synced in memory onto a real TX16S card backup: 5 files replaced, none deleted, marker reads 2.3.0.1. Both artifacts were downloaded 2026-12-20 and hash to the sha256 digests GitHub publishes for the release assets. BENCH 2026-12-20, aircraft-f6bca03e (stock S2): both ESCs flashed 2.20 -> 2.22 by heliup run, power-cycled, read back 2.22 layout 4 with only the layout and version bytes changed. On motor-off the MAIN ROTOR BRAKED and the airframe yawed; with the main ESC's brake_on_zero_throttle set to 1 (coast) it freewheels as on 2.20. The AM32 artifact therefore carries escSettings: heliup sets brake_on_zero_throttle = 1 on ESC 0 (the main motor) inside the flash, after the image verifies, and fails the step if it does not land. The tail is left as tested (0). Record: docs/am32-2.22-qualification.md. Suite not yet put on a transmitter.",
+      "components": {
+        "rotorflight": {
+          "compatible": "4.6.x",
+          "recommended": "4.6.0"
+        },
+        "lua-suite": {
+          "compatible": "2.3.x",
+          "recommended": "2.3.0.1"
+        },
+        "edgetx": {
+          "compatible": ">=2.10",
+          "recommended": "3.0.0-rc1"
+        },
+        "elrs": {
+          "compatible": "4.x",
+          "recommended": "4.2.0-RC1"
+        },
+        "am32": {
+          "compatible": "2.x",
+          "recommended": "2.22"
+        }
+      },
+      "artifacts": {
+        "rotorflight": {
+          "targets": {
+            "STM32F405": {
+              "url": "https://github.com/rotorflight/rotorflight-firmware/releases/download/release%2F4.6.0/rotorflight_4.6.0_STM32F405.hex",
+              "sha256": "6418209baf1b67f60233024e492a423ec9abe9124f0509ea2a44bd86bf010142",
+              "redistributable": true,
+              "sizeBytes": 1459630
+            },
+            "STM32F7X2": {
+              "url": "https://github.com/rotorflight/rotorflight-firmware/releases/download/release%2F4.6.0/rotorflight_4.6.0_STM32F7X2.hex",
+              "sha256": "2382bb94acc7dc2ce1e22f6b08a2a773e3cc3f30172201ddafcd7256d04c8e65",
+              "redistributable": true,
+              "sizeBytes": 1282972
+            },
+            "STM32G47X": {
+              "url": "https://github.com/rotorflight/rotorflight-firmware/releases/download/release%2F4.6.0/rotorflight_4.6.0_STM32G47X.hex",
+              "sha256": "10eaa5837b9d18b8d0fe00bba0777c3621f4e37d5ff7eb7546389630d7ed1f06",
+              "redistributable": true,
+              "sizeBytes": 1245843
+            }
+          },
+          "boardConfigs": {
+            "FDRC-FLYDRAGON_PRO42688": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FDRC-FLYDRAGON_PRO42688.config",
+              "sha256": "1ae25e7a29013a4399ab045e7ba0254b7ac7963f72e5f7d034ca4e43f8645909",
+              "redistributable": true,
+              "sizeBytes": 2887
+            },
+            "FDRC-FLYDRAGON_PRO6000": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FDRC-FLYDRAGON_PRO6000.config",
+              "sha256": "7436ad7750b5b8124d7d18904083ee05e0ffeedbc5d4823bc48653d11ece5448",
+              "redistributable": true,
+              "sizeBytes": 2889
+            },
+            "FDRC-FLYDRAGON_V1": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FDRC-FLYDRAGON_V1.config",
+              "sha256": "82f06d49bc3cbb3dc8e72c7e676e4fa487214096443af6d56e7c77ba495be265",
+              "redistributable": true,
+              "sizeBytes": 2643
+            },
+            "FDRC-FLYDRAGON_V2": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FDRC-FLYDRAGON_V2.config",
+              "sha256": "29e7db7133f030ae39bc89ce1736fd32bb302d72eeb599d236abd355402fdd01",
+              "redistributable": true,
+              "sizeBytes": 2799
+            },
+            "FDRC-FLYDRAGON_V2_2": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FDRC-FLYDRAGON_V2_2.config",
+              "sha256": "07d74b09bcf894451f46a5f8b2160288b6a04ffef16e055dc0c673ed3ee5f44d",
+              "redistributable": true,
+              "sizeBytes": 2935
+            },
+            "FRSK-VANTAC_RF007": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FRSK-VANTAC_RF007.config",
+              "sha256": "04edbfc0c9e6056f2d1652231e2504df61de7204068f69acb054d38cf00f0c9e",
+              "redistributable": true,
+              "sizeBytes": 3004
+            },
+            "FWRF-FLYWING_HELI405": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FWRF-FLYWING_HELI405.config",
+              "sha256": "a544585cd19fda2e9d813777b650142535b9bec43955d3ed99ea4b793760bb60",
+              "redistributable": true,
+              "sizeBytes": 1916
+            },
+            "FWRF-FLYWING_HELI405M": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/FWRF-FLYWING_HELI405M.config",
+              "sha256": "f057e616195d8ae3dd7285c9c05f4148b7ab5667d419daab495bb11c816c64a7",
+              "redistributable": true,
+              "sizeBytes": 1918
+            },
+            "GSKY-GOOSKY_F4MINI": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/GSKY-GOOSKY_F4MINI.config",
+              "sha256": "c84e73c555b2d9def9d6aa6655fb559d20d406c1609410c6951ccb950bf6bd99",
+              "redistributable": true,
+              "sizeBytes": 1765
+            },
+            "GSKY-GOOSKY_F701": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/GSKY-GOOSKY_F701.config",
+              "sha256": "b2d8dd37ae835c2cbfc2815f3bf8575cbdf096dd8e77cd8685da5d644c6b988c",
+              "redistributable": true,
+              "sizeBytes": 2633
+            },
+            "MTKS-MATEKG474HELI": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/MTKS-MATEKG474HELI.config",
+              "sha256": "895b763334969c1f71c7132f70c936da61ae8c2b4b1290fa2647487fb073ba38",
+              "redistributable": true,
+              "sizeBytes": 2625
+            },
+            "RDMS-NEXUS_F7": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/RDMS-NEXUS_F7.config",
+              "sha256": "063c35dc0ff54802eab4a18b6a202c45a773cd0d233fb8d90fa8e79ce1efca97",
+              "redistributable": true,
+              "sizeBytes": 3055
+            },
+            "RDMS-NEXUS_X": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/RDMS-NEXUS_X.config",
+              "sha256": "5cc82936e6f18da071057d3c3961123a291bef2fef107b63a230738992e28aca",
+              "redistributable": true,
+              "sizeBytes": 3379
+            },
+            "RDMS-NEXUS_XR": {
+              "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/RDMS-NEXUS_XR.config",
+              "sha256": "b7b9fe8d3c3741f2086852422dbb92dd6f42157f7297080a304fbba2b302d50c",
+              "redistributable": true,
+              "sizeBytes": 3426
+            }
+          }
+        },
+        "lua-suite": {
+          "targets": {
+            "radio-sd": {
+              "url": "https://github.com/rotorflight/rotorflight-lua-scripts/releases/download/release%2F2.3.0.1/rotorflight-lua-scripts-2.3.0.1.zip",
+              "sha256": "7d681de14e423dfe052438b10a900f51820d89e8c6ed1af976fb5d89ed93c38c",
+              "sizeBytes": 1244328,
+              "redistributable": true
+            }
+          }
+        },
+        "am32": {
+          "targets": {
+            "GOOSKY_3S_F421": {
+              "url": "https://github.com/am32-firmware/AM32/releases/download/v2.22/AM32_GOOSKY_3S_F421_2.22.hex",
+              "sha256": "db6bfd1745e11bb811e3e50a531c7cfe1c3fe570790ac37a2e246104b3d0f474",
+              "sizeBytes": 66105,
+              "redistributable": true,
+              "escSettings": [
+                {
+                  "escIndex": 0,
+                  "fields": {
+                    "BRAKE_ON_ZERO_THROTTLE": 1
+                  },
+                  "reason": "main motor: coast at zero throttle. On AM32 2.22 with complementary PWM the main rotor otherwise BRAKES at motor-off and the airframe yaws (bench, aircraft-f6bca03e, 2026-12-20)."
+                }
+              ]
+            }
+          }
+        },
+        "elrs": {
+          "targets": {
+            "elrs-rx": {
+              "url": "https://artifactory.expresslrs.org/ExpressLRS/593b24aac31513faa7eaf452835dd6877de16800/firmware.zip",
+              "sha256": "db4220cae806610cf9504e51fd997249e04a806c0ad57c75f4a8ed29e2044fe4",
+              "sizeBytes": 40166159,
+              "redistributable": true
+            }
+          }
+        },
+        "edgetx": {
+          "targets": {
+            "radio-fw": {
+              "url": "https://github.com/EdgeTX/edgetx/releases/download/v3.0.0-rc1/edgetx-firmware-v3.0.0-rc1.zip",
+              "sha256": "eff6224eaf2fba46d30333e6b28f30be127ba7b18df3c551fd84a82d596c18a4",
+              "sizeBytes": 35925602,
+              "redistributable": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "presets": [
+    {
+      "id": "goosky-s2-ultra-official",
+      "appliesTo": "rf-2.2-stable",
+      "description": "Official Goosky S2 Ultra tune. RPM governor profiles 4400/5100/5500.",
+      "notes": "Metadata only for now; the settings payload lands with the preset-apply milestone (M4)."
+    }
+  ],
+  "releases": {
+    "rotorflight": {
+      "4.5.1": {
+        "targets": {
+          "STM32F405": {
+            "url": "https://github.com/rotorflight/rotorflight-firmware/releases/download/release%2F4.5.1/rotorflight_4.5.1_STM32F405.hex",
+            "sha256": "c1495535a6ed22ec249457ee786d2c409ab032dcf0dff88601c65617381bcb3e",
+            "sizeBytes": 1363718,
+            "redistributable": true
+          }
+        },
+        "boardConfigs": {
+          "GSKY-GOOSKY_F4MINI": {
+            "url": "https://raw.githubusercontent.com/rotorflight/rotorflight-targets/bc4e74ee704b2affc06900f67fa93b4b3248a7be/configs/GSKY-GOOSKY_F4MINI.config",
+            "sha256": "c84e73c555b2d9def9d6aa6655fb559d20d406c1609410c6951ccb950bf6bd99",
+            "sizeBytes": 1765,
+            "redistributable": true
+          }
+        }
+      }
+    },
+    "am32": {
+      "2.19": {
+        "targets": {
+          "GOOSKY_3S_F421": {
+            "url": "https://github.com/am32-firmware/AM32/releases/download/v2.19/AM32_GOOSKY_3S_F421_2.19.hex",
+            "sha256": "249ff4937115f75724c4d6497c58b12bdde0a2b50e467b9bab6920341cac527a",
+            "sizeBytes": 69053,
+            "redistributable": true
+          }
+        }
+      },
+      "2.21": {
+        "targets": {
+          "GOOSKY_3S_F421": {
+            "url": "https://github.com/am32-firmware/AM32/releases/download/v2.21/AM32_GOOSKY_3S_F421_2.21.hex",
+            "sha256": "2acfd580d89c1e1faea002895eec8b5437a466677c6fc8f0933b0dddc8d77af3",
+            "sizeBytes": 63998,
+            "redistributable": true,
+            "escSettings": [
+              {
+                "escIndex": 0,
+                "fields": {
+                  "BRAKE_ON_ZERO_THROTTLE": 1
+                },
+                "reason": "main motor: coast at zero throttle. On AM32 2.21+ with complementary PWM the main rotor otherwise BRAKES at motor-off and the airframe yaws (2.21 introduced brake_on_zero_throttle)."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "elrs": {
+      "3.6.4": {
+        "targets": {
+          "elrs-rx": {
+            "url": "https://artifactory.expresslrs.org/ExpressLRS/b61c9e24305b2f80046a5e0b3c4edf56c4f059a3/firmware.zip",
+            "sha256": "50f55af6b432c39a04b99c0245a9d265aba1796360b34f8d2cb37abbcad1636a",
+            "sizeBytes": 31002971,
+            "redistributable": true
+          }
+        }
+      },
+      "4.0.1": {
+        "targets": {
+          "elrs-rx": {
+            "url": "https://artifactory.expresslrs.org/ExpressLRS/b5a5b5fdbed0d8420d0b4f5a3c55f380557def74/firmware.zip",
+            "sha256": "2017c0218421bbd871bfaced70df65919132e880772f2db7099882cfb59321a1",
+            "sizeBytes": 29592473,
+            "redistributable": true
+          }
+        }
+      }
+    },
+    "lua-suite": {
+      "2.2.1": {
+        "targets": {
+          "radio-sd": {
+            "url": "https://github.com/rotorflight/rotorflight-lua-scripts/releases/download/release%2F2.2.1/rotorflight-lua-scripts-2.2.1.zip",
+            "sha256": "8e95c2d5daa8c203f6f594b4be7b51af9d5b79cd8ecf71251a16dfcc3efb70aa",
+            "sizeBytes": 1202568,
+            "redistributable": true
+          }
+        }
+      }
+    },
+    "edgetx": {
+      "2.11.9": {
+        "targets": {
+          "radio-fw": {
+            "url": "https://github.com/EdgeTX/edgetx/releases/download/v2.11.9/edgetx-firmware-v2.11.9.zip",
+            "sha256": "829f850235379208e601e21d7c298c11d716448f22c7e2c2356da52073083d70",
+            "sizeBytes": 28507540,
+            "redistributable": true
+          }
+        }
+      },
+      "2.12.2": {
+        "targets": {
+          "radio-fw": {
+            "url": "https://github.com/EdgeTX/edgetx/releases/download/v2.12.2/edgetx-firmware-v2.12.2.zip",
+            "sha256": "a97a9d869d1dd163839689c79f20f2c117149d8099c8f7f886acf21d9c716860",
+            "sizeBytes": 28251376,
+            "redistributable": true
+          }
+        }
+      }
+    }
+  }
+}

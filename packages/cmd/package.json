@@ -1,0 +1,40 @@
+{
+  "name": "@heliup/cmd",
+  "version": "0.1.0",
+  "private": true,
+  "description": "heliup's command line: drives both reads (detect, show, plan, snapshot, scan) and writes (FC DFU flash, ESC update/restore, ELRS RX update, radio SD Lua sync, recovery) over @heliup/flows.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "bin": {
+    "heliup": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "pack:standalone": "node scripts/pack-standalone.mjs"
+  },
+  "dependencies": {
+    "@heliup/core": "workspace:*",
+    "@heliup/flows": "workspace:*",
+    "@heliup/manifest": "workspace:*",
+    "@heliup/node": "workspace:*",
+    "@heliup/upstream": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

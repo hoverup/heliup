@@ -1,0 +1,10 @@
+# Fetched from upstream by run.sh, not vendored.
+eeprom_upstream.c
+eeprom_real.c
+# Build and run artefacts.
+model
+model_O0
+*.bin
+*.bin.expected
+emit.log
+fault.log

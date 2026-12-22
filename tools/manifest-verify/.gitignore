@@ -1,0 +1,5 @@
+# The real artifacts, FETCHED not vendored — same rule tools/am32-model and
+# tools/lua-sync-real follow. Vendoring them would defeat the point: what is
+# being checked is that the URLs in the shipped manifest still serve the bytes
+# their hashes claim.
+downloads/

@@ -1,0 +1,161 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: GPL-3.0-only
+
+/**
+ * Upstream release watch: compares the shipped manifest's component pins
+ * against the newest FINAL release tags on each component's upstream repo.
+ *
+ * Version discovery only — artifact download and hash verification land with
+ * the M2 artifact pipeline. Report-only: prints markdown and always exits 0;
+ * the scheduled workflow turns the report into a pinned dashboard issue.
+ *
+ * Works anywhere `git ls-remote` can reach github.com (CI, dev machines,
+ * sandboxes behind git proxies) — no API token required.
+ */
+
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+export const UPSTREAMS = [
+  { component: 'rotorflight', repo: 'rotorflight/rotorflight-firmware' },
+  { component: 'lua-suite', repo: 'rotorflight/rotorflight-lua-scripts' },
+  { component: 'edgetx', repo: 'EdgeTX/edgetx' },
+  { component: 'elrs', repo: 'ExpressLRS/ExpressLRS' },
+  { component: 'am32', repo: 'am32-firmware/AM32' },
+];
+
+// Final releases only: optional v/release prefix, 2- or 3-part numeric
+// version, no prerelease suffix (RCs and snapshots are not candidates).
+const RELEASE_TAG_RE = /^(?:release\/|v)?(\d+)\.(\d+)(?:\.(\d+))?$/;
+
+export function releaseVersionsFromTags(tags) {
+  const versions = [];
+  for (const tag of tags) {
+    const match = RELEASE_TAG_RE.exec(tag);
+    if (match) {
+      versions.push({
+        major: Number(match[1]),
+        minor: Number(match[2]),
+        patch: Number(match[3] ?? 0),
+      });
+    }
+  }
+  return versions;
+}
+
+function compareVersions(a, b) {
+  return a.major - b.major || a.minor - b.minor || a.patch - b.patch;
+}
+
+export function newestVersion(versions) {
+  let best;
+  for (const v of versions) {
+    if (best === undefined || compareVersions(v, best) > 0) best = v;
+  }
+  return best;
+}
+
+export function formatVersion(v) {
+  return `${v.major}.${v.minor}.${v.patch}`;
+}
+
+/** A pin naming a prerelease build ("4.2.0-RC1", "3.0.0-rc1", "1.2.0-beta.2"). */
+export const PRERELEASE_PIN = /\d-(?:rc|beta|alpha)/i;
+
+/** First numeric version inside a pin/range string ("4.5.x", ">=2.10", "4.6.0"). */
+export function parsePin(text) {
+  const match = /(\d+)\.(\d+)(?:\.(\d+))?/.exec(text);
+  if (!match) return undefined;
+  return { major: Number(match[1]), minor: Number(match[2]), patch: Number(match[3] ?? 0) };
+}
+
+/**
+ * Judge a pin against the newest upstream final. Cross-major differences are
+ * NOT orderings (Rotorflight firmware 4.x vs suite 2.x taught us that) —
+ * they get flagged for human review instead of an upgrade claim. An open
+ * lower-bound pin (">=2.10") counts as current while the newest final still
+ * sits inside it, since there is no install target to bump.
+ */
+export function assessComponent(pin, latest, { openRange = false, prerelease = false } = {}) {
+  if (pin === undefined || latest === undefined) return 'unknown';
+  // A release-candidate pin (RC channel) may lead the newest final, including
+  // onto the next major line (EdgeTX 3.0.0-rc1 while 2.12.x is final). That
+  // is the point of the channel, not a cross-product mistake.
+  if (prerelease && compareVersions(pin, latest) > 0) return 'prerelease-ahead';
+  if (latest.major !== pin.major) return 'different-line';
+  if (compareVersions(latest, pin) > 0) return openRange ? 'current' : 'upgrade-candidate';
+  return 'current';
+}
+
+const STATUS_LABEL = {
+  current: '✓ current',
+  'upgrade-candidate': '⚠ newer final upstream',
+  'different-line': 'ℹ different version line — human review',
+  'prerelease-ahead': '◆ release candidate ahead of final',
+  unknown: '? no data',
+};
+
+export function buildReport(manifest, latestByComponent, generatedAt) {
+  const lines = [
+    `# Upstream release watch — ${generatedAt}`,
+    '',
+    'Newest FINAL release tag per upstream repo vs the pins in',
+    '`packages/manifest/data/manifest.json`. Cross-line rows need a human;',
+    'version numbers from different lines are not comparable.',
+    '',
+    '| baseline | component | pinned | latest upstream | status |',
+    '| --- | --- | --- | --- | --- |',
+  ];
+  for (const baseline of manifest.baselines) {
+    for (const { component, repo } of UPSTREAMS) {
+      const spec = baseline.components[component];
+      if (spec === undefined) continue;
+      const pinText = typeof spec === 'string' ? spec : (spec.recommended ?? spec.compatible);
+      const latest = latestByComponent[component];
+      const status = assessComponent(parsePin(pinText), latest, {
+        openRange: pinText.trim().startsWith('>='),
+        prerelease: PRERELEASE_PIN.test(pinText),
+      });
+      lines.push(
+        `| ${baseline.id} | ${component} ([${repo}](https://github.com/${repo})) | ` +
+          `\`${pinText}\` | ${latest ? `\`${formatVersion(latest)}\`` : '—'} | ${STATUS_LABEL[status]} |`,
+      );
+    }
+  }
+  lines.push('', '_Generated by `packages/manifest/scripts/check-upstream.mjs`._');
+  return lines.join('\n');
+}
+
+export function tagsFor(repo) {
+  const out = execFileSync(
+    'git',
+    ['ls-remote', '--tags', `https://github.com/${repo}.git`],
+    { encoding: 'utf8', timeout: 60000 },
+  );
+  return out
+    .split('\n')
+    .map((line) => line.split('\t')[1])
+    .filter((ref) => ref !== undefined && ref !== '')
+    .map((ref) => ref.replace('refs/tags/', ''))
+    .filter((tag) => !tag.endsWith('^{}'));
+}
+
+function main() {
+  const manifestPath = new URL('../data/manifest.json', import.meta.url);
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  const latestByComponent = {};
+  for (const { component, repo } of UPSTREAMS) {
+    try {
+      latestByComponent[component] = newestVersion(releaseVersionsFromTags(tagsFor(repo)));
+    } catch {
+      // Unreachable upstream shows as "? no data" instead of failing the run.
+    }
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  process.stdout.write(`${buildReport(manifest, latestByComponent, today)}\n`);
+}
+
+if (process.argv[1] !== undefined && fileURLToPath(import.meta.url) === process.argv[1]) {
+  main();
+}

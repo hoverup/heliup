@@ -1,0 +1,182 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/jbspooner/heliup/main/packages/manifest/schema/manifest.schema.json",
+  "title": "heliup compatibility manifest",
+  "description": "Known-good baselines (curated component version groups) across Rotorflight, the Rotorflight Lua suite, EdgeTX, ExpressLRS, and AM32. Strict producer-side schema; @heliup/core's parser is the lenient consumer-side authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "baselines"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "sequence": { "type": "integer", "minimum": 1 },
+    "updatedAt": { "type": "string" },
+    "baselines": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/baseline" }
+    },
+    "presets": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/preset" }
+    },
+    "releases": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rotorflight": { "$ref": "#/definitions/componentReleases" },
+        "lua-suite": { "$ref": "#/definitions/componentReleases" },
+        "edgetx": { "$ref": "#/definitions/componentReleases" },
+        "elrs": { "$ref": "#/definitions/componentReleases" },
+        "am32": { "$ref": "#/definitions/componentReleases" }
+      }
+    }
+  },
+  "definitions": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+    },
+    "versionString": {
+      "type": "string",
+      "pattern": "^v?\\d+(\\.\\d+){0,3}(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "rangeString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9A-Za-z.xX*^~<>= |-]+$"
+    },
+    "versionSpec": {
+      "oneOf": [
+        { "$ref": "#/definitions/rangeString" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["compatible"],
+          "properties": {
+            "compatible": { "$ref": "#/definitions/rangeString" },
+            "recommended": { "$ref": "#/definitions/versionString" }
+          }
+        }
+      ]
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "redistributable"],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "redistributable": { "type": "boolean" },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "fetchFromVendorUrl": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "sizeBytes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "escSettings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["escIndex", "fields", "reason"],
+            "properties": {
+              "escIndex": { "type": "integer", "minimum": 0 },
+              "reason": { "type": "string", "minLength": 1 },
+              "fields": {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": { "pattern": "^[A-Z][A-Z0-9_]*$" },
+                "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 255 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "componentArtifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targets"],
+      "properties": {
+        "targets": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[A-Za-z0-9_-]+$": { "$ref": "#/definitions/artifact" }
+          }
+        },
+        "boardConfigs": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[A-Za-z0-9_-]+$": { "$ref": "#/definitions/artifact" }
+          }
+        }
+      }
+    },
+    "componentReleases": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^v?\\d+(\\.\\d+){0,3}(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$": {
+          "$ref": "#/definitions/componentArtifacts"
+        }
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "channel", "components"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "channel": { "enum": ["stable", "latest", "candidate"] },
+        "notes": { "type": "string" },
+        "components": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rotorflight"],
+          "properties": {
+            "rotorflight": { "$ref": "#/definitions/versionSpec" },
+            "lua-suite": { "$ref": "#/definitions/versionSpec" },
+            "edgetx": { "$ref": "#/definitions/versionSpec" },
+            "elrs": { "$ref": "#/definitions/versionSpec" },
+            "am32": { "$ref": "#/definitions/versionSpec" }
+          }
+        },
+        "artifacts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rotorflight": { "$ref": "#/definitions/componentArtifacts" },
+            "lua-suite": { "$ref": "#/definitions/componentArtifacts" },
+            "edgetx": { "$ref": "#/definitions/componentArtifacts" },
+            "elrs": { "$ref": "#/definitions/componentArtifacts" },
+            "am32": { "$ref": "#/definitions/componentArtifacts" }
+          }
+        }
+      }
+    },
+    "preset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "appliesTo", "description"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "appliesTo": { "$ref": "#/definitions/id" },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

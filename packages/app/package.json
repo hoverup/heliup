@@ -1,0 +1,30 @@
+{
+  "name": "@heliup/app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "heliup web app shell: WebSerial detect flow over @heliup/core.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm run vendor && vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "vendor": "node ../manifest/scripts/vendor-artifacts.mjs public",
+    "bench": "pnpm run vendor && vite --host 127.0.0.1 --port 5173"
+  },
+  "dependencies": {
+    "@heliup/core": "workspace:*",
+    "@heliup/flows": "workspace:*",
+    "@heliup/manifest": "workspace:*",
+    "@heliup/upstream": "workspace:*"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.2",
+    "happy-dom": "^20.11.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.1.10"
+  }
+}

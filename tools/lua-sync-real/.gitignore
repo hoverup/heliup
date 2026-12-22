@@ -1,0 +1,4 @@
+# Real release archives, FETCHED not vendored — same rule tools/am32-model
+# follows for AM32's sources. run.mjs is worthless against a fixture: its whole
+# point is that the bytes are upstream's. `./fetch.sh` gets them.
+downloads/

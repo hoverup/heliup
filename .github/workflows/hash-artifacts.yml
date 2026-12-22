@@ -1,0 +1,57 @@
+name: Hash upstream artifacts
+
+# Manual helper for manifest curation: downloads release assets from an
+# upstream repo and prints their SHA-256 hashes, so verified values can be
+# copied into packages/manifest/data/manifest.json. Runs in Actions because
+# release-asset downloads need open egress; read access to public repos
+# works with the default token.
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: Upstream repository (owner/name)
+        default: rotorflight/rotorflight-firmware
+        required: true
+      tags:
+        description: Space-separated release tags to hash
+        default: release/4.5.1 release/4.6.0
+        required: true
+      pattern:
+        description: Case-insensitive substring filter on asset names
+        default: GOOSKY_F4MINI
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  hash:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and hash matching assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ inputs.repo }}
+          TAGS: ${{ inputs.tags }}
+          PATTERN: ${{ inputs.pattern }}
+        run: |
+          set -euo pipefail
+          for tag in $TAGS; do
+            echo "::group::$REPO @ $tag"
+            echo "ASSETS-FOR-TAG $tag"
+            gh release view "$tag" --repo "$REPO" \
+              --json assets --jq '.assets[].name' | tee all-assets.txt
+            mkdir -p "dl/$tag"
+            while IFS= read -r name; do
+              case "$(echo "$name" | tr '[:upper:]' '[:lower:]')" in
+                *"$(echo "$PATTERN" | tr '[:upper:]' '[:lower:]')"*)
+                  gh release download "$tag" --repo "$REPO" \
+                    --pattern "$name" --dir "dl/$tag"
+                  ;;
+              esac
+            done < all-assets.txt
+            echo "SHA256-FOR-TAG $tag"
+            (cd "dl/$tag" && (sha256sum * 2>/dev/null || echo "no assets matched pattern '$PATTERN'"))
+            echo "::endgroup::"
+          done

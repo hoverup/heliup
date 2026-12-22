@@ -1,0 +1,32 @@
+{
+  "name": "@heliup/upstream",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Device layers transcribed from upstream projects (AM32, ExpressLRS, esptool, EdgeTX, Rotorflight). GPL-3.0, like the rest of heliup.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@heliup/core": "workspace:*",
+    "@heliup/manifest": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

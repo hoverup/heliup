@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://heliup.dev/schema/migrations.schema.json",
+  "title": "heliup settings migration rules",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "rules"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "updatedAt": { "type": "string" },
+    "notes": { "type": "string" },
+    "rules": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/rule" }
+    }
+  },
+  "definitions": {
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "component",
+        "from",
+        "to",
+        "setting",
+        "action",
+        "verified",
+        "rationale",
+        "source"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$" },
+        "component": {
+          "enum": ["rotorflight", "lua-suite", "edgetx", "elrs", "am32"]
+        },
+        "from": { "type": "string", "minLength": 1 },
+        "to": { "type": "string", "minLength": 1 },
+        "setting": { "type": "string", "minLength": 1 },
+        "action": { "enum": ["drop", "rename", "map-value", "manual"] },
+        "renameTo": { "type": "string", "minLength": 1 },
+        "values": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "verified": { "type": "boolean" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "pattern": "^https?://" },
+        "sourceNote": { "type": "string" },
+        "reviewHint": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "action": { "const": "rename" } }, "required": ["action"] },
+          "then": { "required": ["renameTo"] }
+        },
+        {
+          "if": { "properties": { "action": { "const": "map-value" } }, "required": ["action"] },
+          "then": { "required": ["values"] }
+        }
+      ]
+    }
+  }
+}

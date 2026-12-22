@@ -1,0 +1,14 @@
+packages:
+  - packages/*
+
+onlyBuiltDependencies:
+  - esbuild
+  # serialport's native binding. It ships prebuilds for the common platforms
+  # and needs no build step there; allowing the script is what lets it compile
+  # on one heliup has no prebuild for, rather than failing to import at the
+  # moment somebody plugs in a flight controller.
+  - '@serialport/bindings-cpp'
+  # libusb, same arrangement: prebuilds for the common platforms, a compile
+  # everywhere else. It is what NodeDfuTransport reaches an STM32 DFU
+  # bootloader through — the terminal's counterpart of WebUSB.
+  - usb

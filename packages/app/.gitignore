@@ -1,0 +1,4 @@
+# Firmware vendored for a local bench session by `pnpm run vendor`. Fetched
+# from the manifest's URLs and hash-verified on the way in, so it is
+# reproducible and has no business in git — the .hex files are ~1.4 MB each.
+public/artifacts/

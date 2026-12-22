@@ -1,0 +1,209 @@
+{
+  "$schema": "../schema/am32-eeprom.schema.json",
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-21",
+  "notes": "AM32 EEPROM settings page field layout and display formatting, transcribed from AM32's Inc/eeprom.h and Src/main.c (v2.20, v2.21, v2.22).",
+  "fields": [
+    { "name": "MAX_RAMP", "offset": 5, "size": 1, "minLayoutRevision": 3 },
+    { "name": "MINIMUM_DUTY_CYCLE", "offset": 6, "size": 1, "minLayoutRevision": 3 },
+    { "name": "DISABLE_STICK_CALIBRATION", "offset": 7, "size": 1, "minLayoutRevision": 3 },
+    { "name": "ABSOLUTE_VOLTAGE_CUTOFF", "offset": 8, "size": 1, "minLayoutRevision": 3 },
+    { "name": "CURRENT_P", "offset": 9, "size": 1, "minLayoutRevision": 3 },
+    { "name": "CURRENT_I", "offset": 10, "size": 1, "minLayoutRevision": 3 },
+    { "name": "CURRENT_D", "offset": 11, "size": 1, "minLayoutRevision": 3 },
+    { "name": "ACTIVE_BRAKE_POWER", "offset": 12, "size": 1, "minLayoutRevision": 3 },
+    {
+      "name": "BRAKE_ON_ZERO_THROTTLE",
+      "offset": 13,
+      "size": 1,
+      "minLayoutRevision": 4,
+      "label": "brake on zero throttle",
+      "highlightOrder": 10,
+      "format": { "kind": "am32-brake-on-zero" }
+    },
+    {
+      "name": "DEMAG_COMP",
+      "offset": 14,
+      "size": 1,
+      "minLayoutRevision": 4,
+      "minFirmware": [2, 22],
+      "label": "demag compensation",
+      "highlightOrder": 11,
+      "format": { "kind": "am32-demag-comp" }
+    },
+    {
+      "name": "DIR_REVERSED",
+      "offset": 17,
+      "size": 1,
+      "label": "motor direction",
+      "highlightOrder": 2,
+      "format": {
+        "kind": "enum",
+        "values": { "0": "normal" },
+        "fallback": "reversed"
+      }
+    },
+    {
+      "name": "BI_DIRECTION",
+      "offset": 18,
+      "size": 1,
+      "label": "bidirectional DShot (RPM telemetry)",
+      "highlightOrder": 1,
+      "format": { "kind": "bool" }
+    },
+    {
+      "name": "USE_SINE_START",
+      "offset": 19,
+      "size": 1,
+      "label": "sinusoidal startup",
+      "highlightOrder": 8,
+      "format": { "kind": "bool" }
+    },
+    { "name": "COMP_PWM", "offset": 20, "size": 1 },
+    { "name": "VARIABLE_PWM", "offset": 21, "size": 1 },
+    { "name": "STUCK_ROTOR_PROTECTION", "offset": 22, "size": 1 },
+    {
+      "name": "ADVANCE_LEVEL",
+      "offset": 23,
+      "size": 1,
+      "label": "timing advance",
+      "highlightOrder": 5,
+      "format": { "kind": "am32-timing-advance" }
+    },
+    {
+      "name": "PWM_FREQUENCY",
+      "offset": 24,
+      "size": 1,
+      "label": "PWM",
+      "highlightOrder": 6,
+      "format": { "kind": "unit", "unit": "kHz" }
+    },
+    {
+      "name": "STARTUP_POWER",
+      "offset": 25,
+      "size": 1,
+      "label": "startup power",
+      "highlightOrder": 7,
+      "format": { "kind": "unit", "unit": "%", "space": false }
+    },
+    {
+      "name": "MOTOR_KV",
+      "offset": 26,
+      "size": 1,
+      "label": "motor",
+      "highlightOrder": 4,
+      "format": { "kind": "linear", "scale": 40, "offset": 20, "unit": "KV" }
+    },
+    {
+      "name": "MOTOR_POLES",
+      "offset": 27,
+      "size": 1,
+      "label": "motor poles",
+      "highlightOrder": 3,
+      "format": { "kind": "unit", "unit": "" }
+    },
+    {
+      "name": "BRAKE_ON_STOP",
+      "offset": 28,
+      "size": 1,
+      "label": "brake on stop",
+      "highlightOrder": 9,
+      "format": { "kind": "bool" }
+    },
+    { "name": "STALL_PROTECTION", "offset": 29, "size": 1 },
+    {
+      "name": "BEEP_VOLUME",
+      "offset": 30,
+      "size": 1,
+      "label": "beeper volume",
+      "highlightOrder": 17,
+      "format": { "kind": "unit", "unit": "" }
+    },
+    {
+      "name": "TELEMETRY_ON_INTERVAL",
+      "offset": 31,
+      "size": 1,
+      "label": "serial telemetry",
+      "highlightOrder": 16,
+      "format": {
+        "kind": "enum",
+        "values": { "0": "off", "1": "on" },
+        "fallback": "on (id {raw})"
+      }
+    },
+    { "name": "SERVO_LOW_THRESHOLD", "offset": 32, "size": 1 },
+    { "name": "SERVO_HIGH_THRESHOLD", "offset": 33, "size": 1 },
+    { "name": "SERVO_NEUTRAL", "offset": 34, "size": 1 },
+    { "name": "SERVO_DEAD_BAND", "offset": 35, "size": 1 },
+    {
+      "name": "LOW_VOLTAGE_CUT_OFF",
+      "offset": 36,
+      "size": 1,
+      "label": "low-voltage cutoff",
+      "highlightOrder": 12,
+      "format": { "kind": "bool" }
+    },
+    {
+      "name": "LOW_CELL_VOLT_CUTOFF",
+      "offset": 37,
+      "size": 1,
+      "label": "cutoff threshold",
+      "highlightOrder": 13,
+      "format": {
+        "kind": "linear",
+        "scale": 0.01,
+        "offset": 2.5,
+        "unit": "V/cell",
+        "decimals": 2,
+        "space": false
+      }
+    },
+    { "name": "RC_CAR_REVERSE", "offset": 38, "size": 1 },
+    { "name": "USE_HALL_SENSORS", "offset": 39, "size": 1 },
+    { "name": "SINE_MODE_CHANGEOVER_THOTTLE_LEVEL", "offset": 40, "size": 1 },
+    { "name": "DRAG_BRAKE_STRENGTH", "offset": 41, "size": 1 },
+    { "name": "DRIVING_BRAKE_STRENGTH", "offset": 42, "size": 1 },
+    {
+      "name": "LIMITS_TEMPERATURE",
+      "offset": 43,
+      "size": 1,
+      "label": "temperature limit",
+      "highlightOrder": 14,
+      "format": {
+        "kind": "unit",
+        "unit": "°C",
+        "space": false,
+        "min": 70,
+        "max": 140,
+        "outOfRange": "disabled"
+      }
+    },
+    {
+      "name": "LIMITS_CURRENT",
+      "offset": 44,
+      "size": 1,
+      "label": "current limit",
+      "highlightOrder": 15,
+      "format": {
+        "kind": "linear",
+        "scale": 2,
+        "offset": 0,
+        "unit": "A",
+        "space": false,
+        "min": 1,
+        "max": 100,
+        "outOfRange": "disabled"
+      }
+    },
+    { "name": "SINE_MODE_POWER", "offset": 45, "size": 1 },
+    {
+      "name": "INPUT_TYPE",
+      "offset": 46,
+      "size": 1,
+      "label": "input protocol (raw)",
+      "highlightOrder": 18,
+      "format": { "kind": "unit", "unit": "" }
+    },
+    { "name": "AUTO_ADVANCE", "offset": 47, "size": 1 }
+  ]
+}

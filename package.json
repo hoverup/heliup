@@ -1,0 +1,18 @@
+{
+  "name": "heliup-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "license": "GPL-3.0-only",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @heliup/app run dev",
+    "build": "pnpm --filter @heliup/manifest run build && pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test",
+    "ci": "pnpm run build && pnpm run typecheck && pnpm run test && pnpm run licence",
+    "licence": "node tools/licence-check/run.mjs"
+  }
+}

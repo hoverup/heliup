@@ -1,0 +1,69 @@
+diff --git a/src/main/cli/cli.c b/src/main/cli/cli.c
+index 2d59d19..4f5c96a 100644
+--- a/src/main/cli/cli.c
++++ b/src/main/cli/cli.c
+@@ -1630,8 +1630,14 @@ static void cliSerialPassthrough(const char *cmdName, char *cmdline)
+         || port1PinioDtr
+ #endif /* USE_PINIO */
+         )) {
+-        // Register control line state callback
+-        serialSetCtrlLineStateCb(ports[0].port, cbCtrlLine, (void *)(intptr_t)(port1PinioDtr));
++        // Register control line state callback on the port the operator's DTR
++        // actually arrives on, which is ports[1] -- the USB VCP this branch has
++        // just tested for. Registering it on ports[0], the bridged UART, is a
++        // silent no-op: uartVTable sets .setCtrlLineStateCb = NULL, and
++        // serialSetCtrlLineStateCb only calls through when the driver supplies
++        // one. The "or drop DTR to exit" this function prints could therefore
++        // never happen, so every passthrough session ended in a power cycle.
++        serialSetCtrlLineStateCb(ports[1].port, cbCtrlLine, (void *)(intptr_t)(port1PinioDtr));
+     }
+ 
+ // XXX Review ESC pass through under refactored motor handling
+diff --git a/src/main/io/serial_4way.c b/src/main/io/serial_4way.c
+index 853dca2..2a422f2 100644
+--- a/src/main/io/serial_4way.c
++++ b/src/main/io/serial_4way.c
+@@ -632,6 +632,20 @@ bool fwif_receiveMessage(uint8_t *dataBuffer, uint8_t *CMD)
+ 
+ void esc4wayProcess(serialPort_t *mspPort)
+ {
++    // Over TELEMETRY there is no port. msp_shared.c invokes the post-process
++    // function as mspPostProcessFn(NULL), and everything below reads from
++    // `port` without checking -- ReadByte() spins on serialRxBytesWaiting(port),
++    // which dereferences it. That is an undefined indirect call on an aircraft.
++    //
++    // Releasing rather than simply returning is the point: MSP_PASSTHROUGH_ESC_4WAY
++    // has already called esc4wayInit(), which ends in motorDisable(). Bailing
++    // out without esc4wayRelease() would leave the motors disabled with nothing
++    // left to re-enable them.
++    if (mspPort == NULL) {
++        esc4wayRelease();
++        return;
++    }
++
+ 
+     uint8_t ParamBuf[256];
+     uint8_t ESC;
+diff --git a/src/main/msp/msp.c b/src/main/msp/msp.c
+index fc9e72e..50a85fb 100644
+--- a/src/main/msp/msp.c
++++ b/src/main/msp/msp.c
+@@ -276,6 +276,18 @@ static void mspSerialPassthroughFn(serialPort_t *serialPort)
+ {
+     serialPort_t *passthroughPort = mspFindPassthroughSerialPort();
+     if (passthroughPort && serialPort) {
++        // If this port has a rx callback associated we need to remove it now.
++        // Otherwise no data will be pushed in the serial port buffer!
++        //
++        // Same reason cliSerialPassthrough() does it (cli.c). The UART ISR
++        // delivers a byte to the callback INSTEAD of the ring buffer, and
++        // serialPassthrough() reads with serialRxBytesWaiting(), which counts
++        // that buffer -- so a port whose driver owns the callback (a CRSF
++        // receiver, say) can be written to and can never be heard from,
++        // however healthy the link.
++        if (passthroughPort->rxCallback) {
++            passthroughPort->rxCallback = NULL;
++        }
+         serialPassthrough(passthroughPort, serialPort, NULL, NULL);
+     }
+ }

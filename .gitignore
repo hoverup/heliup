@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.DS_Store
+
+# Agent worktrees: transient full checkouts of this repo nested under it, made
+# when a coding agent works in isolation. Committing one would vendor a second
+# copy of the whole source tree into the first. Note the path is NOT `.claude/`
+# — project agent and skill definitions live there and belong in git.
+.claude/worktrees/
+.pnpm-store/
+packages/cmd/dist-standalone/
+*.tgz

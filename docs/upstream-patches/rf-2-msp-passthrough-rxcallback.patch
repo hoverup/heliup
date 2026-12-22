@@ -1,0 +1,23 @@
+diff --git a/src/main/msp/msp.c b/src/main/msp/msp.c
+index fc9e72e..50a85fb 100644
+--- a/src/main/msp/msp.c
++++ b/src/main/msp/msp.c
+@@ -276,6 +276,18 @@ static void mspSerialPassthroughFn(serialPort_t *serialPort)
+ {
+     serialPort_t *passthroughPort = mspFindPassthroughSerialPort();
+     if (passthroughPort && serialPort) {
++        // If this port has a rx callback associated we need to remove it now.
++        // Otherwise no data will be pushed in the serial port buffer!
++        //
++        // Same reason cliSerialPassthrough() does it (cli.c). The UART ISR
++        // delivers a byte to the callback INSTEAD of the ring buffer, and
++        // serialPassthrough() reads with serialRxBytesWaiting(), which counts
++        // that buffer -- so a port whose driver owns the callback (a CRSF
++        // receiver, say) can be written to and can never be heard from,
++        // however healthy the link.
++        if (passthroughPort->rxCallback) {
++            passthroughPort->rxCallback = NULL;
++        }
+         serialPassthrough(passthroughPort, serialPort, NULL, NULL);
+     }
+ }

@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema/migrations.schema.json",
+  "schemaVersion": 1,
+  "updatedAt": "2026-08-04",
+  "notes": "Settings migration rules, transcribed from upstream release notes and source — never invented. Every rule carries its provenance. Only rules with \"verified\": true are applied automatically; the rest are proposed to a human with their rationale, because a wrong guess here changes how an aircraft flies.",
+  "rules": [
+    {
+      "id": "rf-4.6-rc-arm-throttle-removed",
+      "component": "rotorflight",
+      "from": "4.5.x",
+      "to": "4.6.x",
+      "setting": "rc_arm_throttle",
+      "action": "drop",
+      "verified": true,
+      "rationale": "Removed in #332. The input throttle range is now calculated automatically from rc_deflection, and arming is allowed when input throttle is well below rc_min_throttle. Nothing replaces the parameter, so dropping the line restores the intended behaviour.",
+      "source": "https://github.com/rotorflight/rotorflight-firmware/commit/33efbd601f2de2bd434463e4c7156ebec8e61816",
+      "sourceNote": "rotorflight-firmware Changes.md (4.6.0): \"`rc_arm_throttle` parameter is removed (#332).\""
+    },
+    {
+      "id": "rf-4.6-gov-mode-vocabulary",
+      "component": "rotorflight",
+      "from": "4.5.x",
+      "to": "4.6.x",
+      "setting": "gov_mode",
+      "action": "map-value",
+      "values": {
+        "PASSTHROUGH": "LIMIT",
+        "STANDARD": "DIRECT",
+        "MODE1": "ELECTRIC",
+        "MODE2": "ELECTRIC"
+      },
+      "verified": false,
+      "rationale": "The governor refactor (#314) replaced the mode vocabulary OFF/PASSTHROUGH/STANDARD/MODE1/MODE2 with OFF/LIMIT/DIRECT/ELECTRIC/NITRO. MODE1 maps to ELECTRIC both positionally (index 3) and semantically (docs/Governor.md: ELECTRIC is \"full Rotorflight governor functionality, optimised for electric motors\"). NOT auto-applied because (a) MODE2's battery-voltage behaviour has no direct equivalent and is folded into new gov_use_* flags, and (b) the same refactor split throttle handling into the new gov_throttle_type parameter and added gov_idle_throttle / gov_spooldown_time / gov_auto_throttle / gov_wot_collective / gov_collective_curve, all of which take 4.6 defaults. Setting the mode alone restores the mode, not the tune — the governor page needs a human review afterwards.",
+      "source": "https://github.com/rotorflight/rotorflight-firmware/commit/25024e57d477859a4b7c012569fd288908ded6a8",
+      "sourceNote": "rotorflight-firmware Changes.md (4.6.0): \"`gov_mode` now accepts values `OFF`, `LIMIT`, `DIRECT`, `ELECTRIC`, `NITRO`.\" plus docs/Governor.md mode descriptions.",
+      "reviewHint": "Confirm the resulting headspeed behaviour on the bench before spooling up: the 4.6 default is gov_mode = OFF, so a rejected line leaves the governor disabled entirely."
+    }
+  ]
+}
