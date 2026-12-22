@@ -941,7 +941,15 @@ export async function mountApp(root: HTMLElement): Promise<void> {
         onClick: actions.onScanRadioRf,
       }),
     );
-    empty.append(icon, heading, cta, links);
+    const note = (text: string): HTMLElement => el('p', 'app-empty-note', text);
+    empty.append(
+      icon,
+      heading,
+      ...(hasSerialApi() ? [] : [note('heliup needs Chrome or Edge on a computer.')]),
+      note('Tested only on Goosky S2 helicopters. Remove the blades before you update.'),
+      cta,
+      links,
+    );
     canvas.append(empty);
   }
 
