@@ -56,6 +56,7 @@ export type {
   Preset,
   VersionSpec,
 } from './manifest/types.js';
+export { isBrowserFetchable } from './manifest/browserFetch.js';
 export { escSettingsFor } from './manifest/escSettings.js';
 export { ManifestError, parseManifest, type ManifestIssue } from './manifest/parse.js';
 export {

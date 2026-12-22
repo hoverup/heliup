@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { describe, expect, it } from 'vitest';
-import { artifactFileName, collectArtifacts } from '../scripts/vendor-artifacts.mjs';
+import { artifactFileName, collectArtifacts, sourceOf, sourcesNotice } from '../scripts/vendor-artifacts.mjs';
+import { isBrowserFetchable } from '@heliup/core';
 import manifest from '../data/manifest.json';
 
 describe('artifact vendoring', () => {
@@ -44,5 +45,24 @@ describe('artifact vendoring', () => {
         expect(artifactFileName(ref)).toContain(ref.sha256.toLowerCase());
       }
     }
+  });
+
+  it('can name the source and licence of everything it mirrors', () => {
+    const mirrored = collectArtifacts(manifest)
+      .map(({ ref }) => ref)
+      .filter((ref) => ref.redistributable && !isBrowserFetchable(ref.url!));
+    expect(mirrored.length).toBeGreaterThan(0);
+    const notice = sourcesNotice(mirrored);
+    for (const ref of mirrored) expect(notice).toContain(sourceOf(ref.url!).source);
+  });
+
+  it('never mirrors the unlicensed board configurations', () => {
+    for (const { ref, kind } of collectArtifacts(manifest)) {
+      if (kind === 'boardConfig') expect(isBrowserFetchable(ref.url!)).toBe(true);
+    }
+  });
+
+  it('refuses a binary whose source it cannot name', () => {
+    expect(() => sourceOf('https://example.com/firmware.hex')).toThrow(/no known source/);
   });
 });

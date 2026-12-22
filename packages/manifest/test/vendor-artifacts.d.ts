@@ -28,4 +28,6 @@ declare module '*vendor-artifacts.mjs' {
   }
   export function artifactFileName(ref: VendorArtifactRef): string;
   export function collectArtifacts(manifest: unknown): VendorEntry[];
+  export function sourceOf(url: string): { licence: string; source: string };
+  export function sourcesNotice(refs: readonly VendorArtifactRef[]): string;
 }

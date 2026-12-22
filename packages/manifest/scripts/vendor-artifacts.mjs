@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 /**
- * Vendors every redistributable artifact pinned in the manifest into
- * <outDir>/artifacts/<sha256><ext>, downloading from the manifest URL and
+ * Vendors the artifacts a browser cannot fetch from their publisher into
+ * <outDir>/artifacts/<sha256><ext>, with their source links in SOURCES.txt, downloading from the manifest URL and
  * verifying the SHA-256 on the way in. Any mismatch fails the run — this is
  * the supply-chain gate the deploy workflow runs before publishing, and it
  * is what lets the browser fetch firmware same-origin (GitHub release
@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isBrowserFetchable } from '@heliup/core';
 
 /** `artifacts/`-relative file name: the hash itself, keeping the URL's extension. */
 export function artifactFileName(ref) {
@@ -69,6 +70,39 @@ export function collectArtifacts(manifest) {
   return entries;
 }
 
+/** The licence each publisher's binaries are released under. */
+const LICENCES = {
+  'EdgeTX/edgetx': 'GPL-2.0',
+  'ExpressLRS/ExpressLRS': 'GPL-3.0',
+  'am32-firmware/AM32': 'GPL-3.0',
+  'rotorflight/rotorflight-firmware': 'GPL-3.0',
+  'rotorflight/rotorflight-lua-scripts': 'GPL-3.0',
+};
+
+/**
+ * The source a mirrored binary was built from. Throws for anything it cannot
+ * name: a GPL binary must not be published without its source link.
+ */
+export function sourceOf(url) {
+  const release = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/releases\/download\/([^/]+)\//.exec(url);
+  // ExpressLRS publishes builds under the commit they were built from.
+  const elrs = /^https:\/\/artifactory\.expresslrs\.org\/ExpressLRS\/([0-9a-f]{40})\//.exec(url);
+  const repo = release ? release[1] : elrs ? 'ExpressLRS/ExpressLRS' : undefined;
+  const licence = repo === undefined ? undefined : LICENCES[repo];
+  if (licence === undefined) throw new Error(`no known source or licence for ${url}`);
+  const ref = release ? decodeURIComponent(release[2]) : elrs[1];
+  return { licence, source: `https://github.com/${repo}/tree/${ref}` };
+}
+
+/** The notice published beside the mirrored binaries. */
+export function sourcesNotice(refs) {
+  const lines = refs.map((ref) => {
+    const { licence, source } = sourceOf(ref.url);
+    return `${artifactFileName(ref)}\n  from:    ${ref.url}\n  source:  ${source}\n  licence: ${licence}`;
+  });
+  return `These files are unmodified copies of their publishers' releases.\n\n${[...new Set(lines)].sort().join('\n\n')}\n`;
+}
+
 async function main() {
   const outDir = process.argv[2];
   if (outDir === undefined) {
@@ -79,6 +113,7 @@ async function main() {
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
   const entries = collectArtifacts(manifest);
   mkdirSync(join(outDir, 'artifacts'), { recursive: true });
+  const mirrored = [];
   let vendored = 0;
   for (const { baselineId, component, target, ref } of entries) {
     const label = `${baselineId}/${component}/${target}`;
@@ -86,6 +121,11 @@ async function main() {
       console.log(`skip ${label}: not redistributable`);
       continue;
     }
+    if (isBrowserFetchable(ref.url)) {
+      console.log(`skip ${label}: the browser fetches it from its publisher`);
+      continue;
+    }
+    sourceOf(ref.url);
     const response = await fetch(ref.url, { redirect: 'follow' });
     if (!response.ok) throw new Error(`${label}: HTTP ${response.status} for ${ref.url}`);
     const bytes = new Uint8Array(await response.arrayBuffer());
@@ -97,9 +137,11 @@ async function main() {
     }
     const file = artifactFileName(ref);
     writeFileSync(join(outDir, 'artifacts', file), bytes);
+    mirrored.push(ref);
     vendored++;
     console.log(`vendored ${label} → artifacts/${file} (${bytes.length} bytes)`);
   }
+  writeFileSync(join(outDir, 'artifacts', 'SOURCES.txt'), sourcesNotice(mirrored));
   console.log(`${vendored}/${entries.length} artifact entries vendored, all hashes verified`);
 }
 
