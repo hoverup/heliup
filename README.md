@@ -182,18 +182,6 @@ Design notes worth knowing before contributing:
 
 If you test Tier 2 hardware, please submit a report using the [hardware verification issue template](.github/ISSUE_TEMPLATE/hardware-verification.md).
 
-## Roadmap
-
-| Milestone | Scope | Status |
-| --- | --- | --- |
-| M0 | Monorepo, core engine, manifest schema + resolver, mock transports | ✅ |
-| M1 | Detect: WebSerial MSP — identify FC, STM32 UID, `diff all` dump | ✅ [hardware-validated](docs/m1-hardware-validation.md) |
-| M2 | Flash FC via WebUSB DFU from a manifest baseline; backup/restore settings | 🟡 [same-version flash + restore validated on hardware](docs/m2-hardware-validation.md) (Goosky S2 Ultra); 4.6 upgrade + rollback rehearsal remaining |
-| M3 | Lua suite sync to the radio SD card; radio registry entry | 🟡 card identified, radio joins the fleet, suite version read; the `lua-suite` artifact is now pinned and `luaSuiteArtifactFromZip` turns the release ZIP into what `planLuaSync` takes — the app has yet to call any of it |
-| M4 | Plan/apply UX: cross-device diff view; rollback from snapshot | 🟡 wired end to end and priced in physical costs; never run on hardware |
-| M5 | Passthrough flashing: ELRS RX + AM32 ESC via the FC | 🟡 ESC detection AND one whole-image write [hardware-confirmed](docs/m5-hardware-validation.md); RX detection confirmed, RX **flash never run** |
-| M6 | Doctor + fleet view | ⬜ |
-
 Board serial numbers in the tests and documents are made-up placeholders,
 including those inside captured payloads and bench records.
 
